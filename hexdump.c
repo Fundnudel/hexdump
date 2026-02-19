@@ -18,7 +18,7 @@ void print_tracker(char arr[], int len)
 void hexdump(FILE *phex)
 {
 	int s;
-	char tracker[15];
+	char tracker[16];
 
 	size_t s_index = 0;
 
@@ -33,7 +33,7 @@ void hexdump(FILE *phex)
 		{
 			if (s_index != 0)
 			{
-				print_tracker(tracker, 15);
+				print_tracker(tracker, 16);
 				printf("\n");
 			}
 			printf("%08x  ", (unsigned int)s_index);
