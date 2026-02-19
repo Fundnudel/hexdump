@@ -51,17 +51,16 @@ int main(int argc, char *argv[])
 	{
 		return 1;
 	}
+
+	FILE *input;
 	if (argv[1] == NULL)
+	{
+		input = stdin;
+	} else if ((input = fopen(argv[1], "rb")) == NULL)
 	{
 		return 1;
 	}
-
-
-	FILE *input;
-	if ((input = fopen(argv[1], "rb")) != NULL)
-	{
-		hexdump(input);
-		fclose(input);
-	}
+	hexdump(input);
+	fclose(input);
 	return 0;
 }
