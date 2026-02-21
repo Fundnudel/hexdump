@@ -2,8 +2,16 @@
 
 void print_tracker(char arr[], int len)
 {
+	if (len < 16)
+	{
+		printf("%*s", (16-len)*3+1, "");	
+	}
+	if (len <= 8)
+	{
+		printf(" ");
+	}
 	printf("|");
-	for(int i = 0; i<len; i++)
+	for(int i = 0; i < len; i++)
 	{
 		if (arr[i] >= 0x20 && arr[i] <= 0x7E)
 		{
@@ -42,7 +50,14 @@ void hexdump(FILE *phex)
 		tracker[s_index % 16] = s;
 		s_index++;
 	}
-	print_tracker(tracker, s_index % 16);
+
+	if (s_index % 16 != 0) 
+	{
+		print_tracker(tracker, s_index % 16);
+	} else if (s_index != 0)
+	{
+		print_tracker(tracker, 16);
+	}
 }
 
 int main(int argc, char *argv[])
